@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QFrame, QGridL
                                QProgressBar, QPushButton, QSpinBox, QSplitter, QTreeWidget,
                                QTreeWidgetItem, QVBoxLayout, QWidget)
 
-from .. import info
+from .. import info, kontakt
 from ..core import bericht, laufwerke, sprache
 from ..core.leser import Abgebrochen, Einstellungen, Fortschritt, Leser
 from ..core.sitzung import Sitzung, Zustand
@@ -507,7 +507,7 @@ class Hauptfenster(QMainWindow):
             "dürfen es unter bestimmten Bedingungen weiterverbreiten – siehe die Lizenz "
             "GNU GPL 3.0 (Datei LICENSE) für Details.<br><br>"
             "Fehler bitte mit einer genauen, nachvollziehbaren Beschreibung an "
-            f"<a href=\"mailto:{info.KONTAKT}\">{info.KONTAKT}</a> schreiben.",
+            f"{kontakt.link_html()} schreiben.",
             f"Program by {info.AUTOR}<br>"
             f"Provided free of charge by <a href=\"{w}\">{a}</a><br>"
             f"<a href=\"{w}\">{w}</a><br><br>"
@@ -518,7 +518,7 @@ class Hauptfenster(QMainWindow):
             "welcome to redistribute it under certain conditions – see the GNU GPL 3.0 license "
             "(file LICENSE) for details.<br><br>"
             "Please report bugs with an exact, reproducible description to "
-            f"<a href=\"mailto:{info.KONTAKT}\">{info.KONTAKT}</a>."))
+            f"{kontakt.link_html()}."))
         box.setTextFormat(Qt.RichText)
         box.exec()
 

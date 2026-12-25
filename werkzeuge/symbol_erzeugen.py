@@ -223,12 +223,14 @@ def _entwurf_c_d(p: QPainter, n: int, entwurf: str) -> None:
       C = Punktreihe oben links, Hoerer darunter, Diskette rechts unten.
       D = Hoerer gross links (wie im Favicon), Punktreihe oben rechts,
           Diskette rechts unten.
-    Ab 64 px mit Punktreihe, bis 32 px kraeftiger Hoerer ohne Leisten.
+    Ab 64 px mit Punktreihe, bis 32 px kraeftiger Hoerer ohne Leisten,
+    bei 16 px (nur D) nur Rahmen und Diskette.
     EN: Combination C+B of the PDF tool, floppy instead of the PDF sheet:
       C = dot row top left, handset below, floppy bottom right.
       D = large handset left (as in the favicon), dot row top right,
           floppy bottom right.
-    Dot row from 64 px, up to 32 px a stronger handset without bars."""
+    Dot row from 64 px, up to 32 px a stronger handset without bars,
+    at 16 px (D only) just frame and floppy."""
     px = n / 1024.0
     s = n / 64.0
     klein = n <= 32
@@ -240,6 +242,14 @@ def _entwurf_c_d(p: QPainter, n: int, entwurf: str) -> None:
         else:
             _hoerer(p, px, (130, 150, 620, 640), klein)
         dx, dy, db = 490, 490, 360
+    elif n <= 16:
+        # DE: 16 px: nur die Grundform (Rahmen + Diskette), der Hoerer waere
+        #     hier nur ein unverstaendlicher Haken (GESTALTUNG.md).
+        # EN: 16 px: basic shape only (frame + floppy); the handset would be
+        #     just an unreadable hook here (GESTALTUNG.md).
+        dx, dy, db = 250, 250, 524
+        _diskette(p, s, dx / 16, dy / 16, db / 16, False)
+        return
     else:
         _hoerer(p, px, (150, 150, 640, 640) if n >= 64 else (110, 110, 620, 620), klein)
         if n >= 64:

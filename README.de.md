@@ -9,7 +9,7 @@ Originaldatum), ein 1:1-Sektorabbild und ein Prüfbericht, der genau sagt,
 welche Bytes sicher sind und welche nicht. Vorhandene Abbilder lassen sich
 ebenfalls öffnen und auspacken.
 
-Version 0.9.0 ist die erste Vorabversion. Ein Programm von Mathias,
+Version 0.9.1 ist eine Vorabversion. Ein Programm von Mathias,
 kostenlos bereitgestellt von [Telefonanleitungen.de](https://www.telefonanleitungen.de).
 
 - **Programmseite:** <https://www.telefonanleitungen.de/diskettenretter>
@@ -17,7 +17,7 @@ kostenlos bereitgestellt von [Telefonanleitungen.de](https://www.telefonanleitun
   <https://www.telefonanleitungen.de/diskettenretter-anleitung> – die
   Anleitungen gibt es nur auf der Webseite.
 - **Download:** [GitHub-Releases](https://github.com/8818freak/Diskettenretter/releases)
-  (`Diskettenretter Ver. 0.9 Mac.dmg`, `Diskettenretter.exe`) oder auf der
+  (`Diskettenretter Ver. 0.9.1 Mac.dmg`, `Diskettenretter.exe`) oder auf der
   Programmseite.
 
 ## Warum mehrfach lesen?
@@ -381,7 +381,7 @@ Programmsymbol (`werkzeuge/symbol_erzeugen.py`) und bauen eine
 eigenständige App.
 
 - **macOS:** `./build_mac.sh` → `dist/Diskettenretter.app` und
-  `dist/Diskettenretter Ver. 0.9 Mac.dmg`
+  `dist/Diskettenretter Ver. 0.9.1 Mac.dmg`
 . Signiert wird in genau einem
   `codesign`-Aufruf am Ende, mit der Identität aus der Umgebungsvariablen
   `DISKETTENRETTER_CODESIGN_IDENTITAET` (Vorgabe `8818freak Codesign`).
@@ -390,7 +390,10 @@ eigenständige App.
   Schlüsselbund-Abfrage „Immer erlauben“ wählen.
 - **Windows:** `build_windows.bat` (Umgebung `.venv_win`) →
   `dist\Diskettenretter.exe` (eine einzige Datei), die per Manifest
-  Administratorrechte anfordert (`--uac-admin`).
+  Administratorrechte anfordert (`--uac-admin`). Die Angaben unter
+  Eigenschaften > Details (Beschreibung, Version, Copyright …) erzeugt
+  `werkzeuge/versionsdatei_erzeugen.py` bei jedem Bau aus
+  `diskettenretter/info.py`.
 - **Linux:** `./build_linux.sh` → `dist/Diskettenretter/`.
 
 Starttest für einen Build: Mit der Umgebungsvariablen

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 PROGRAMMNAME = "Diskettenretter"
 PROGRAMMNAME_EN = "Floppy Rescue"
-VERSION = "0.9.0"
+VERSION = "0.9.1"
 BUNDLE_ID = "de.telefonanleitungen.diskettenretter"
 ANBIETER = "Telefonanleitungen.de"
 WEBSITE = "https://www.telefonanleitungen.de"
@@ -17,7 +17,10 @@ COPYRIGHT = f"© {COPYRIGHT_JAHR} {COPYRIGHT_INHABER}"
 # DE: Name des Autors für den Über-Dialog („Programm von …“).
 # EN: Author name for the About dialog ("Program by …").
 AUTOR = "Mathias"
-KONTAKT = "telefonmann" + chr(64) + "telefonanleitungen.de"
+# DE: Die Kontaktadresse steht absichtlich NICHT hier, sondern wird in
+#     kontakt.py erst zur Laufzeit zusammengesetzt (Schutz vor Adresssammlern).
+# EN: The contact address is deliberately NOT here; kontakt.py assembles it
+#     only at run time (protection against address harvesters).
 LIZENZ = "GPL-3.0-only"
 
 

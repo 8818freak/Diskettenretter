@@ -4,6 +4,30 @@
 
 All notable changes to this project are recorded here.
 
+## [0.9.1] – 2026-12-25
+
+### New
+
+- **Windows: complete file details.** Under Properties > Details,
+  `Diskettenretter.exe` now shows description, product name, file and
+  product version, company, copyright, original file name and language
+  (German). The details are generated automatically from the program
+  version on every build (`werkzeuge/versionsdatei_erzeugen.py`).
+- **Check for the contact address** (`werkzeuge/adresse_pruefen.py` and a
+  test): searches the project and generated PDFs to make sure the address
+  does not appear as text or link.
+
+### Changed
+
+- **Contact address protected from harvesters:** the source no longer
+  contains it in one piece or as a mailto link; the program assembles it at
+  run time. It stays visible and clickable in the About window.
+- **PDF manuals and short descriptions:** the address looks like the
+  surrounding text but is neither text nor link (vector outlines), so it
+  cannot be extracted or copied.
+- **Program icon:** the 16 px version now shows only the frame and the
+  floppy, which makes it easier to recognise at small size.
+
 ## [0.9.0] – 2026-12-25 – first preview release
 
 ### New

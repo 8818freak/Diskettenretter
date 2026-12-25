@@ -4,6 +4,30 @@
 
 Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
 
+## [0.9.1] – 2026-12-25
+
+### Neu
+
+- **Windows: vollständige Dateiangaben.** Unter Eigenschaften > Details
+  zeigt `Diskettenretter.exe` jetzt Beschreibung, Produktname, Datei- und
+  Produktversion, Firma, Copyright, Originaldateiname und Sprache (Deutsch).
+  Die Angaben werden bei jedem Bau automatisch aus der Programmversion
+  erzeugt (`werkzeuge/versionsdatei_erzeugen.py`).
+- **Prüfung auf die Kontaktadresse** (`werkzeuge/adresse_pruefen.py` und
+  Test): durchsucht Projekt und erzeugte PDFs danach, daß die Adresse nicht
+  als Text oder Link auftaucht.
+
+### Geändert
+
+- **Kontaktadresse vor Adresssammlern geschützt:** Im Quelltext steht sie
+  nicht mehr am Stück und nicht als mailto-Link; das Programm setzt sie erst
+  zur Laufzeit zusammen. Im Über-Fenster bleibt sie sichtbar und anklickbar.
+- **PDF-Anleitungen und Kurzbeschreibungen:** Die Adresse sieht aus wie der
+  umgebende Text, ist aber weder Text noch Link (Vektor-Umrisse) und läßt
+  sich deshalb weder auslesen noch kopieren.
+- **Programmsymbol:** Die 16-px-Fassung zeigt nur noch Rahmen und Diskette
+  und ist dadurch klein besser zu erkennen.
+
 ## [0.9.0] – 2026-12-25 – erste Vorabversion
 
 ### Neu

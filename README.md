@@ -9,7 +9,7 @@ folder named after the floppy with its files (folders, original dates), a
 reliable and which are not. Existing images can be opened and unpacked as
 well.
 
-Version 0.9.0 is the first preview release. A program by Mathias, provided
+Version 0.9.1 is a preview release. A program by Mathias, provided
 free of charge by [Telefonanleitungen.de](https://www.telefonanleitungen.de).
 
 - **Product page:** <https://www.telefonanleitungen.de/diskettenretter>
@@ -17,7 +17,7 @@ free of charge by [Telefonanleitungen.de](https://www.telefonanleitungen.de).
   <https://www.telefonanleitungen.de/diskettenretter-anleitung> -- the
   manuals are only available on the website.
 - **Download:** [GitHub releases](https://github.com/8818freak/Diskettenretter/releases)
-  (`Diskettenretter Ver. 0.9 Mac.dmg`, `Diskettenretter.exe`) or on the
+  (`Diskettenretter Ver. 0.9.1 Mac.dmg`, `Diskettenretter.exe`) or on the
   product page.
 
 ## Why multiple reads?
@@ -357,7 +357,7 @@ requirements plus PyInstaller 6.22.2, generate the icon
 (`werkzeuge/symbol_erzeugen.py`) and build a standalone app.
 
 - **macOS:** `./build_mac.sh` -> `dist/Diskettenretter.app` and
-  `dist/Diskettenretter Ver. 0.9 Mac.dmg`
+  `dist/Diskettenretter Ver. 0.9.1 Mac.dmg`
 . Signing happens in exactly one
   `codesign` call at the end, with the identity from the environment
   variable `DISKETTENRETTER_CODESIGN_IDENTITAET` (default
@@ -366,7 +366,10 @@ requirements plus PyInstaller 6.22.2, generate the icon
   prompt choose "Always Allow".
 - **Windows:** `build_windows.bat` (venv `.venv_win`) ->
   `dist\Diskettenretter.exe` (single file), which requests administrator
-  rights via its manifest (`--uac-admin`).
+  rights via its manifest (`--uac-admin`). The entries under
+  Properties > Details (description, version, copyright …) are generated
+  on every build by `werkzeuge/versionsdatei_erzeugen.py` from
+  `diskettenretter/info.py`.
 - **Linux:** `./build_linux.sh` -> `dist/Diskettenretter/`.
 
 Start test for a build: with the environment variable

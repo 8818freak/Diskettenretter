@@ -37,14 +37,18 @@ echo "Symbol erzeugen / creating icon ..."
 
 echo "Baue / building $APPNAME $VERSION ..."
 rm -rf build "dist/$APPNAME.app"
-"$PY" -m PyInstaller --noconfirm --windowed --name "$APPNAME" \
+# DE: --specpath build: die Spec landet in build/ (Diskettenretter.spec bleibt
+#     unberührt); deshalb absolute Pfade.
+# EN: --specpath build: the spec goes to build/ (Diskettenretter.spec stays
+#     untouched); hence absolute paths.
+"$PY" -m PyInstaller --noconfirm --windowed --name "$APPNAME" --specpath build \
   --osx-bundle-identifier "$BUNDLE_ID" \
-  --icon diskettenretter/bilder/symbol.icns \
-  --add-data "diskettenretter/bilder:diskettenretter/bilder" \
+  --icon "$(pwd)/diskettenretter/bilder/symbol.icns" \
+  --add-data "$(pwd)/diskettenretter/bilder:diskettenretter/bilder" \
   --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml \
   --exclude-module PySide6.QtQuick --exclude-module PySide6.Qt3DCore \
   --exclude-module PySide6.QtMultimedia --exclude-module PySide6.QtPdf \
-  Diskettenretter.py
+  "$(pwd)/Diskettenretter.py"
 
 # DE: Versionsnummer + Copyright ins Info.plist. EN: version + copyright into Info.plist.
 PLIST="dist/$APPNAME.app/Contents/Info.plist"
