@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtuelle Umgebungen / virtual environments
+.venv/
+.venv_win/
+
+# Build-Ausgaben / build outputs
+build/
+dist/
+*.spec
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Arbeitsdateien Anleitung + Release-Ablage / manual work files + release folder
+Anleitung/
+Release_*/
+
+# Release-Ordner und Anleitungs-Arbeitsdateien (nur Webseite/Archiv, nicht ins Repo)
+# Release folders and manual work files (website/archive only, not in the repo)
+Release_*/
+Anleitung/
+
+# Interne Arbeitsdateien / internal working files
+ZUSAMMENFASSUNG.md
+archiv_ablegen.sh
+Release_*/
